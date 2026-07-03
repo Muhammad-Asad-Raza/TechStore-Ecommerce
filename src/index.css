@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DropTech — Premium Design System
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222 47% 16%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 214 20% 95%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 222 47% 94%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 20% 90%;
+    --input: 214.3 20% 90%;
+    --ring: 222 47% 16%;
+
+    --radius: 0.625rem;
+
+    /* ── Brand Colors ── */
+    --brand-blue: 217 91% 50%;
+    --brand-blue-foreground: 0 0% 100%;
+    --brand-gradient-start: 217 91% 50%;
+    --brand-gradient-end: 262 83% 58%;
+    --tech-green: 160 84% 39%;
+    --tech-green-foreground: 0 0% 100%;
+    --warning-orange: 25 95% 53%;
+    --warning-orange-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --brand-blue: 217.2 91.2% 59.8%;
+    --brand-blue-foreground: 222.2 47.4% 11.2%;
+    --tech-green: 142 70% 45%;
+    --tech-green-foreground: 222.2 47.4% 11.2%;
+    --warning-orange: 25 95% 53%;
+    --warning-orange-foreground: 222.2 47.4% 11.2%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Premium Scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--brand-blue) / 0.2);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--brand-blue) / 0.5);
+  }
+}
+
+/* ============================================================
+   Premium Animations
+   ============================================================ */
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ── Utility Classes ── */
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 4s ease infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    hsl(var(--brand-blue) / 0.08) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ── Staggered Children Animations ── */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 0.25s;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 0.3s;
+}
+.stagger-children > *:nth-child(7) {
+  animation-delay: 0.35s;
+}
+.stagger-children > *:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: hsl(var(--background) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+/* ── Premium Card Hover ── */
+.card-premium {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 24px -4px hsl(var(--foreground) / 0.08),
+    0 4px 8px -2px hsl(var(--foreground) / 0.04);
+}
+
+/* ── Premium Hero Gradient Mesh ── */
+.hero-gradient {
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      hsl(217 91% 50% / 0.12),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 60%,
+      hsl(262 83% 58% / 0.08),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 10% 80%,
+      hsl(160 84% 39% / 0.06),
+      transparent
+    ),
+    hsl(var(--background));
+}
+
+/* ── Nav Link Underline Animation ── */
+.nav-link-premium {
+  position: relative;
+}
+.nav-link-premium::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(var(--brand-blue)), hsl(262 83% 58%));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.nav-link-premium:hover::after {
+  width: 100%;
+}
+
+/* ── Light Mode Fix for Hardcoded text-white ── */
+@layer utilities {
+  .light .text-white,
+  :root:not(.dark) .text-white {
+    color: #0f172a !important; /* bg-slate-900 equivalent */
+  }
+  
+  /* Preserve text-white on primary button backgrounds */
+  :is(.light, :root:not(.dark)) button.text-white,
+  :is(.light, :root:not(.dark)) a.text-white,
+  :is(.light, :root:not(.dark)) :is(.bg-violet-600, .bg-violet-700, .bg-indigo-600, .bg-blue-600, .bg-blue-700, .bg-fuchsia-600, .bg-red-500, .bg-destructive, .bg-primary, .bg-slate-900, .bg-slate-950, .bg-black, .from-violet-600, .from-indigo-600, .from-blue-600).text-white,
+  :is(.light, :root:not(.dark)) :is(.bg-violet-600, .bg-violet-700, .bg-indigo-600, .bg-blue-600, .bg-blue-700, .bg-fuchsia-600, .bg-red-500, .bg-destructive, .bg-primary, .bg-slate-900, .bg-slate-950, .bg-black, .from-violet-600, .from-indigo-600, .from-blue-600) .text-white {
+    color: #ffffff !important;
+  }
+}
+
+/* ── Specific Admin Dashboard Color Fix ── */
+/* Definitively force white on solid badges and ACTIVE tabs */
+.admin-status-badge:not([data-state="inactive"]) {
+  color: #ffffff !important;
+}
+
+/* Inactive tabs in Light Mode should be a visible dark slate */
+.light .admin-status-badge[data-state="inactive"],
+:root:not(.dark) .admin-status-badge[data-state="inactive"] {
+  color: #64748b !important; /* slate-500 */
+}
+
+/* ── Custom Scrollbar for Builder ── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.4);
+}
